@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Vocab Builder — 3000 Words</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Home Screen -->
+<div class="container" id="home-screen">
+    <h1>SAT Vocab Builder</h1>
+    <p class="stats"><strong id="total-word-count">1499</strong> words across Levels 1–2</p>
+    <button onclick="showScreen('level-select')">Learn</button>
+    <button onclick="showScreen('review-select')" id="review-home-btn">
+        Review <span id="review-badge" class="badge hidden">0</span>
+    </button>
+    <button onclick="showVocabBook()">Vocab Book</button>
+</div>
+
+<!-- Level/List Selection -->
+<div class="container hidden" id="level-select">
+    <button class="exit-btn" onclick="exitToHome()">✕ Exit</button>
+    <h2>Select Level &amp; List</h2>
+    <div id="lists-container" class="list-container"></div>
+    <br>
+    <button onclick="showScreen('home-screen')">← Back to Home</button>
+</div>
+
+<!-- Review List Selection (shares level-select, differentiated by isReviewMode) -->
+<div class="container hidden" id="review-select">
+    <button class="exit-btn" onclick="exitToHome()">✕ Exit</button>
+    <h2>Review — Words You Didn't Know</h2>
+    <div id="review-lists-container" class="list-container"></div>
+    <p id="no-review-words" class="stats hidden">No words to review yet. Mark words as "Don't Know" during learning to add them here.</p>
+    <br>
+    <button onclick="showScreen('home-screen')">← Back to Home</button>
+</div>
+
+<!-- Learning / Review Screen -->
+<div class="container hidden" id="learning-screen">
+    <button class="exit-btn" onclick="exitToHome()">✕ Exit</button>
+    <h2>
+        <span id="mode-title">Learning</span>
+        <span style="font-size: 14px; color: #7f8c8d;"> — Remaining: <span id="word-count">0</span></span>
+    </h2>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+    <div class="word-title" id="current-word">Word</div>
+
+    <div id="action-buttons">
+        <button class="btn-success" onclick="handleAnswer('know')">Know ✓</button>
+        <button class="btn-warning" onclick="handleAnswer('unsure')">Unsure ?</button>
+        <button class="btn-danger" onclick="handleAnswer('dont_know')">Don't Know ✗</button>
+    </div>
+
+    <div class="word-details hidden" id="word-details">
+        <p><strong>Pronunciation:</strong> <span id="detail-pron"></span></p>
+        <p><strong>Meaning:</strong> <span id="detail-meaning"></span></p>
+        <p><strong>Example:</strong> <span id="detail-example"></span></p>
+        <p><strong>Synonyms / Antonyms / Related:</strong> <span id="detail-synonyms"></span></p>
+        <button onclick="addToVocabBook()" id="add-vocab-btn" class="btn-warning">☆ Add to Vocab Book</button>
+        <button class="btn-success" onclick="nextWord()" style="width: 100%; margin: 15px 0 0 0;">Next →</button>
+    </div>
+</div>
+
+<!-- Vocab Book Screen -->
+<div class="container hidden" id="vocab-book-screen">
+    <button class="exit-btn" onclick="exitToHome()">✕ Exit</button>
+    <h2>My Vocab Book</h2>
+    <input type="text" class="search-box" placeholder="Search words..." oninput="filterVocabBook()" id="vocab-search">
+    <div id="vocab-list" style="text-align: left;"></div>
+    <br>
+    <button onclick="exportVocabBook()">Export to Text</button>
+    <button class="btn-danger" onclick="clearVocabBook()">Clear All</button>
+    <button onclick="showScreen('home-screen')">← Back to Home</button>
+</div>
+
+<!-- Scripts -->
+<script src="vocab-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
